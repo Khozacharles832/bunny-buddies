@@ -20,9 +20,9 @@ export function Activities() {
             transition={{ duration: 0.55 }}
           >
             <SectionHeading
-              eyebrow="Muddy Play Fun Friday"
-              title="Messy hands. Big smiles. Real learning."
-              description="Children learn through sensory, creative and outdoor play—building confidence, curiosity and emotional wellbeing in a fun and natural way."
+              eyebrow="Learning beyond the classroom"
+              title="Room to explore, play and discover"
+              description="Outdoor experiences invite children to explore their world, build friendships and turn everyday discoveries into meaningful learning."
             />
           </motion.div>
 
@@ -38,7 +38,7 @@ export function Activities() {
                 <div className="overflow-hidden rounded-[1.5rem] bg-slate-100">
                   <Image
                     src={siteImages.muddyPlay}
-                    alt="Children enjoying muddy play in nature"
+                    alt="Children and educators spending time together on an outdoor visit"
                     width={900}
                     height={900}
                     className="h-[350px] w-full object-cover sm:h-[420px]"
@@ -48,7 +48,7 @@ export function Activities() {
                   <div className="overflow-hidden rounded-[1.5rem] bg-slate-100">
                     <Image
                       src={siteImages.gallery[0]}
-                      alt="Children participating in playful learning"
+                      alt="Children sharing a creative school activity"
                       width={500}
                       height={500}
                       className="h-[170px] w-full object-cover"
@@ -57,7 +57,7 @@ export function Activities() {
                   <div className="overflow-hidden rounded-[1.5rem] bg-slate-100">
                     <Image
                       src={siteImages.gallery[1]}
-                      alt="Outdoor classroom play"
+                      alt="Colorful early learning artwork made by the children"
                       width={500}
                       height={500}
                       className="h-[170px] w-full object-cover"

@@ -8,7 +8,10 @@ export async function POST(request: Request) {
   const parsed = enquirySchema.safeParse(payload);
   if (!parsed.success) return NextResponse.json({ success: false, error: "Please check the highlighted form fields." }, { status: 400 });
 
-  // Connect an email provider here using RESEND_API_KEY and CONTACT_EMAIL. No enquiry data is persisted until configured.
-  console.info("Contact enquiry received", { interestedIn: parsed.data.interestedIn });
-  return NextResponse.json({ success: true, message: "Thanks! We have received your enquiry and will be in touch soon." });
+  // This endpoint has no mail provider configured. The website form opens a
+  // prefilled email draft instead, so it never reports an unsent enquiry as sent.
+  return NextResponse.json({
+    success: false,
+    error: "Email delivery is not configured. Please use the email button to send your enquiry.",
+  }, { status: 503 });
 }

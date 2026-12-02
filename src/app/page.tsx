@@ -21,7 +21,7 @@ export default function Home() {
         <Languages /><Gallery /><ParentSection /><CTA /><ContactSection />
       </main>
       <Footer />
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-slate-200 bg-white/95 p-2 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur dark:border-slate-700 dark:bg-slate-950/95 sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-[var(--border-subtle)] bg-white/95 p-2 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur dark:bg-[#111b22]/95 sm:hidden">
         <a href="tel:0604223149" className="rounded-xl px-4 py-3 text-center text-sm font-extrabold text-navy dark:text-cream">Call</a>
         <a href="#contact" className="rounded-xl bg-pink px-4 py-3 text-center text-sm font-extrabold text-white">Enquire</a>
       </div>

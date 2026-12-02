@@ -19,6 +19,7 @@ export function Hero() {
     <section className="relative overflow-hidden pb-16 pt-14 sm:pb-20 lg:pb-24">
       <div className="absolute left-[-8%] top-4 h-56 w-56 rounded-full bg-pink/10 blur-3xl" aria-hidden="true" />
       <div className="absolute right-[-5%] top-10 h-72 w-72 rounded-full bg-sky/10 blur-3xl" aria-hidden="true" />
+      <div className="absolute left-[42%] top-24 h-24 w-24 rounded-full bg-yellow/15 blur-2xl" aria-hidden="true" />
 
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[1.06fr_0.94fr]">
@@ -40,21 +41,22 @@ export function Hero() {
               className="mb-5 inline-flex items-center gap-2 rounded-full border border-pink/20 bg-pink-soft px-4 py-2 text-[11px] font-black uppercase tracking-[0.22em] text-pink dark:border-pink/30 dark:bg-pink/10 dark:text-pink-strong"
             >
               <Sparkles className="h-3.5 w-3.5" />
-              Bunny Buddies Play School & Aftercare
+              A happy start for little learners
             </motion.p>
 
             <motion.h1
               variants={fadeUp}
               className="max-w-xl text-4xl font-extrabold leading-[1.05] tracking-tight text-navy sm:text-5xl lg:text-6xl dark:text-cream"
             >
-              Play. Learn. Grow.
+              Little steps.
+              <span className="block text-pink">Bright beginnings.</span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
               className="mt-5 max-w-xl text-base leading-8 text-foreground-soft sm:text-lg dark:text-slate-300"
             >
-              A safe, caring and exciting place for little minds to learn, explore and grow.
+              A safe, caring place to learn through play, discover new ideas and grow in confidence.
             </motion.p>
 
             <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -68,8 +70,8 @@ export function Hero() {
 
             <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-5 text-sm font-semibold text-slate-600 dark:text-slate-300">
               <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-pink" /> Registered ECD centre</div>
-              <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-sky" /> Since 2011</div>
-              <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-mint" /> Ages 1-Grade R</div>
+              <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-yellow" /> Since 2011</div>
+              <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-sky" /> Preschool, ages 1–6</div>
             </motion.div>
           </motion.div>
 
@@ -89,7 +91,7 @@ export function Hero() {
               <div className="relative overflow-hidden rounded-[1.5rem]">
                 <Image
                   src={siteImages.hero}
-                  alt="Children engaging in playful learning activities"
+                  alt="Children exploring outdoors with their Bunny Buddies teachers"
                   width={900}
                   height={900}
                   priority
@@ -116,7 +118,7 @@ export function Hero() {
               className="absolute -bottom-4 right-6 rounded-2xl border border-sky/20 bg-white/85 p-3 shadow-xl backdrop-blur dark:bg-slate-900/85"
             >
               <div className="flex items-center gap-2">
-                <div className="rounded-full bg-sky/15 p-2 text-sky-600"><Sparkles className="h-4 w-4" /></div>
+                <div className="rounded-full bg-yellow/25 p-2 text-amber-700 dark:text-yellow"><Sparkles className="h-4 w-4" /></div>
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.16em] text-slate-500">Play</p>
                   <p className="text-sm font-extrabold text-navy dark:text-cream">Joyful care</p>

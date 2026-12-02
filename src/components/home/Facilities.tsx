@@ -39,17 +39,11 @@ const facilities = [
 ];
 
 const facilityPhotos = [
-  { title: "Creative movement", image: siteImages.facilities[0] },
-  { title: "Hands-on learning", image: siteImages.facilities[1] },
-  { title: "Learning spaces", image: siteImages.facilities[2] },
-  { title: "Our mission", image: siteImages.facilities[3] },
-  { title: "Learning programme", image: siteImages.facilities[4] },
-  { title: "Reading hub", image: siteImages.facilities[5] },
-  { title: "Spring fun", image: siteImages.facilities[6] },
-  { title: "Spring celebrations", image: siteImages.facilities[7] },
-  { title: "Story time", image: siteImages.facilities[8] },
-  { title: "Reading together", image: siteImages.facilities[9] },
-  { title: "Wacky days", image: siteImages.facilities[10] },
+  { title: "Outdoor adventures", image: siteImages.facilities[0] },
+  { title: "Happy moments together", image: siteImages.facilities[1] },
+  { title: "Creative learning", image: siteImages.facilities[2] },
+  { title: "Art and expression", image: siteImages.facilities[3] },
+  { title: "Our caring team", image: siteImages.facilities[4] },
 ];
 
 export function Facilities() {
@@ -74,7 +68,7 @@ export function Facilities() {
   }, [selectedPhoto]);
 
   return (
-    <section id="facilities" className="bg-slate-100/70 py-20 dark:bg-slate-950/35 sm:py-24">
+    <section id="facilities" className="bg-pink-soft/45 py-20 dark:bg-slate-950/30 sm:py-24">
       <Container>
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}

@@ -46,7 +46,7 @@ export function Navbar() {
       <motion.nav
         initial={{ opacity: 0, y: -18 }}
         animate={{ opacity: 1, y: 0 }}
-        className={`relative mx-auto max-w-7xl overflow-visible rounded-full border border-[#eef1f8] bg-white/80 px-3 py-2.5 shadow-lg shadow-slate-900/5 backdrop-blur-xl transition-all duration-300 dark:border-slate-700 dark:bg-slate-950/75 ${
+        className={`relative mx-auto max-w-7xl overflow-visible rounded-full border border-[var(--border-subtle)] bg-white/80 px-3 py-2.5 shadow-lg shadow-slate-900/5 backdrop-blur-xl transition-all duration-300 dark:bg-[#111b22]/85 ${
           scrolled ? "scale-[0.99]" : "scale-100"
         }`}
       >

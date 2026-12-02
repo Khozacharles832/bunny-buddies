@@ -1,9 +1,9 @@
 import { z } from "zod";
 
 export const contactInterests = [
-  "Play School",
+  "Preschool & Early Childhood",
+  "School Readiness",
   "Aftercare",
-  "Reading Skills Programme",
   "General Enquiry",
 ] as const;
 
@@ -16,9 +16,9 @@ export const enquirySchema = z.object({
   childName: z.string().trim().min(2, "Child's name is required."),
   childAge: z.string().trim().min(1, "Child's age is required."),
   interestedIn: z.union([
-    z.literal("Play School"),
+    z.literal("Preschool & Early Childhood"),
+    z.literal("School Readiness"),
     z.literal("Aftercare"),
-    z.literal("Reading Skills Programme"),
     z.literal("General Enquiry"),
   ]).refine((value) => Boolean(value), { message: "Please choose an enquiry type." }),
   preferredContactMethod: z.union([z.literal("Phone"), z.literal("Email"), z.literal("WhatsApp")]).optional(),

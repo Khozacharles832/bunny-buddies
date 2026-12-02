@@ -16,10 +16,10 @@ export function CTA() {
           whileInView={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5 }}
-          className="relative overflow-hidden rounded-[32px] bg-gradient-to-r from-pink via-pink-500 to-navy px-6 py-10 text-white shadow-[0_24px_60px_rgba(244,103,165,0.25)] sm:px-10"
+          className="relative overflow-hidden rounded-[32px] bg-gradient-to-r from-pink via-pink-strong to-navy px-6 py-10 text-white shadow-[0_24px_60px_rgba(169,47,106,0.22)] sm:px-10"
         >
           <div className="blob-shape left-[-60px] top-[20px] h-28 w-28 bg-white/10" aria-hidden="true" />
-          <div className="blob-shape right-[-40px] bottom-[-10px] h-32 w-32 bg-sky/20" aria-hidden="true" />
+          <div className="blob-shape right-[-40px] bottom-[-10px] h-32 w-32 bg-yellow/30" aria-hidden="true" />
 
           <div className="relative z-10 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
             <div>

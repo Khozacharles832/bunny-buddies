@@ -8,7 +8,13 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteImages } from "@/lib/utils";
 
-const galleryImages = siteImages.gallery;
+const galleryImages = [
+  { src: siteImages.gallery[0], alt: "Children taking part in a playful school activity with face coverings" },
+  { src: siteImages.gallery[1], alt: "Colorful artwork and learning displays from Bunny Buddies" },
+  { src: siteImages.gallery[2], alt: "Children's creative artwork and craft materials" },
+  { src: siteImages.gallery[3], alt: "Bunny Buddies educators welcoming families" },
+  { src: siteImages.gallery[4], alt: "Children and teachers enjoying an outdoor visit" },
+];
 
 export function Gallery() {
   const reduceMotion = useReducedMotion();
@@ -43,23 +49,23 @@ export function Gallery() {
         </motion.div>
 
         <div className="columns-1 gap-4 sm:columns-2 xl:columns-3">
-          {galleryImages.map((image: string, index: number) => (
+          {galleryImages.map((image, index) => (
             <motion.button
               key={image}
               type="button"
-              onClick={() => setSelectedImage(image)}
+              onClick={() => setSelectedImage(image.src)}
               initial={reduceMotion ? false : { opacity: 0, y: 18 }}
               whileInView={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: index * 0.04 }}
               whileHover={reduceMotion ? undefined : { scale: 1.01 }}
               className="group mb-4 block w-full overflow-hidden rounded-[24px] border border-slate-200 bg-white text-left shadow-sm transition-shadow hover:shadow-lg dark:border-slate-700 dark:bg-slate-900/70"
-              aria-label="Open gallery image"
+              aria-label={`Open image: ${image.alt}`}
             >
               <div className="overflow-hidden">
                 <Image
-                  src={image}
-                  alt="Bunny Buddies learning environment"
+                  src={image.src}
+                  alt={image.alt}
                   width={800}
                   height={800}
                   className="h-auto max-h-[420px] w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -95,7 +101,7 @@ export function Gallery() {
               >
                 <X className="h-5 w-5" />
               </button>
-              <Image src={selectedImage} alt="Expanded Bunny Buddies gallery image" width={1400} height={1200} className="max-h-[82vh] w-full object-contain" />
+              <Image src={selectedImage} alt={galleryImages.find((image) => image.src === selectedImage)?.alt ?? "Expanded Bunny Buddies gallery image"} width={1400} height={1200} className="max-h-[82vh] w-full object-contain" />
             </motion.div>
           </motion.div>
         ) : null}

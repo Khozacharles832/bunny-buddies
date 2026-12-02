@@ -26,9 +26,9 @@ export function WhyUs() {
           className="mb-12"
         >
           <SectionHeading
-            eyebrow="Why Us"
-            title="Why Bunny Buddies?"
-            description="Bunny Buddies Play School and Aftercare is a registered ECD Centre. We have been in the childcare business since 2011 and provide a nurturing environment where children can learn, play and develop."
+            eyebrow="A little about us"
+            title="A gentle place for bright beginnings"
+            description="Bunny Buddies is an early childhood development centre built around a simple belief: children thrive when they feel safe, valued and encouraged. Through play, creativity and meaningful experiences, we nurture the confidence, independence and curiosity that support a lifelong love of learning."
           />
         </motion.div>
 

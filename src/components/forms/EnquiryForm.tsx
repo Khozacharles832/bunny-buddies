@@ -1,10 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+import { AlertCircle, Mail } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { contactInterests, preferredContactMethods, type EnquiryFormValues, enquirySchema } from "@/lib/validations";
+
+const schoolEmail = "bunnybuddiesplayschool@gmail.com";
 
 const defaultValues: EnquiryFormValues = {
   name: "",
@@ -12,7 +14,7 @@ const defaultValues: EnquiryFormValues = {
   phone: "",
   childName: "",
   childAge: "",
-  interestedIn: "Play School",
+  interestedIn: "Preschool & Early Childhood",
   preferredContactMethod: "Phone",
   message: "",
 };
@@ -23,38 +25,37 @@ export function ContactForm() {
   const {
     register,
     handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<EnquiryFormValues>({
     resolver: zodResolver(enquirySchema),
     defaultValues,
   });
 
-  const onSubmit = async (values: EnquiryFormValues) => {
+  const onSubmit = (values: EnquiryFormValues) => {
     setSubmitState("idle");
     setServerMessage("");
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
+      const subject = encodeURIComponent(`Bunny Buddies enquiry: ${values.interestedIn}`);
+      const body = encodeURIComponent([
+        `Parent / guardian: ${values.name}`,
+        `Email: ${values.email}`,
+        `Phone: ${values.phone}`,
+        `Child: ${values.childName}`,
+        `Child's age: ${values.childAge}`,
+        `Interested in: ${values.interestedIn}`,
+        `Preferred contact: ${values.preferredContactMethod ?? "Not specified"}`,
+        "",
+        "Message:",
+        values.message?.trim() || "No additional message",
+      ].join("\n"));
 
-      const payload = (await response.json()) as { success?: boolean; error?: string; message?: string };
-
-      if (!response.ok || !payload.success) {
-        setSubmitState("error");
-        setServerMessage(payload.error ?? "Something went wrong. Please try again.");
-        return;
-      }
-
+      window.location.href = `mailto:${schoolEmail}?subject=${subject}&body=${body}`;
       setSubmitState("success");
-      setServerMessage(payload.message ?? "Thanks! We have received your enquiry.");
-      reset(defaultValues);
+      setServerMessage(`Your email app should open with the enquiry ready. Press Send there, or email ${schoolEmail} directly.`);
     } catch (error) {
       setSubmitState("error");
-      setServerMessage(error instanceof Error ? error.message : "Unable to send your enquiry right now.");
+      setServerMessage(error instanceof Error ? error.message : `Unable to open your email app. Please email ${schoolEmail} directly.`);
     }
   };
 
@@ -192,21 +193,14 @@ export function ContactForm() {
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-full bg-pink px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-pink/20 transition hover:bg-pink-strong disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex items-center justify-center rounded-full bg-pink px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-pink/20 transition hover:bg-pink-strong"
         >
-          {isSubmitting ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...
-            </>
-          ) : (
-            "Send Enquiry"
-          )}
+          Open Email to Send
         </button>
 
         {submitState === "success" ? (
           <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
-            <CheckCircle2 className="h-4 w-4" /> {serverMessage}
+            <Mail className="h-4 w-4 shrink-0" /> {serverMessage}
           </div>
         ) : null}
 

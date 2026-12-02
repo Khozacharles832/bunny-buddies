@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const languages = [
   { label: "English", accent: "bg-pink/10 text-pink dark:bg-pink/10 dark:text-pink-strong" },
-  { label: "Afrikaans", accent: "bg-sky/10 text-sky-700 dark:bg-sky/10 dark:text-sky-300" },
+  { label: "Afrikaans", accent: "bg-sky/10 text-sky dark:bg-sky/10 dark:text-emerald-300" },
   { label: "Basic Zulu", accent: "bg-mint/25 text-emerald-700 dark:bg-emerald-500/10 dark:text-mint" },
   { label: "Sign Language", accent: "bg-yellow/20 text-yellow-700 dark:bg-yellow-500/10 dark:text-yellow-300" },
 ];

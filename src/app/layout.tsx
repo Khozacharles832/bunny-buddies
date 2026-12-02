@@ -4,12 +4,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Bunny Buddies Play School & Aftercare | Eldorado Park",
-  description: "A registered ECD centre in Eldorado Park offering play school, aftercare and a reading skills programme.",
+  description: "A nurturing early childhood development centre in Eldorado Park, with preschool, school readiness and aftercare programmes.",
   openGraph: {
     title: "Bunny Buddies Play School & Aftercare | Eldorado Park",
-    description: "A safe, caring and exciting place for little minds to learn, explore and grow.",
+    description: "A safe, caring place to learn through play, discover new ideas and grow in confidence.",
     type: "website",
-    images: [{ url: "/images/og-placeholder.svg", width: 1200, height: 630, alt: "Bunny Buddies Play School & Aftercare" }],
+    images: [{ url: "/images/og-placeholder.webp", width: 1200, height: 630, alt: "Bunny Buddies Play School & Aftercare" }],
   },
 };
 
