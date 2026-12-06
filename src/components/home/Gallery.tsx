@@ -51,7 +51,7 @@ export function Gallery() {
         <div className="columns-1 gap-4 sm:columns-2 xl:columns-3">
           {galleryImages.map((image, index) => (
             <motion.button
-              key={image}
+              key={image.src}
               type="button"
               onClick={() => setSelectedImage(image.src)}
               initial={reduceMotion ? false : { opacity: 0, y: 18 }}
